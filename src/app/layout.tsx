@@ -20,7 +20,7 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: "Leandro Ordóñez Ante | Data engineer & researcher",
+    default: `${site.name} | ${site.role}`,
     template: "%s | Leandro Ordóñez Ante",
   },
   description: site.description,
@@ -46,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "@type": "Person",
     name: site.name,
     jobTitle: site.role,
+    worksFor: { "@type": "Organization", name: site.employer },
     url: site.url,
     email: site.email,
     sameAs: site.socials.map((s) => s.href),

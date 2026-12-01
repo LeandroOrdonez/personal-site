@@ -1,26 +1,23 @@
 export const site = {
   name: "Leandro Ordóñez Ante",
   shortName: "Leandro Ordóñez",
-  role: "Data engineer & researcher",
+  role: "Full Stack Data Scientist",
+  employer: "Realo (Immoweb)",
+  location: "Gent, Belgium",
   url: "https://leandro.ordonez.tech",
   email: "leandro.ordonez.ante@gmail.com",
   description:
-    "Leandro Ordóñez Ante is a data engineer and researcher in Ghent, connecting distributed systems, applied machine learning and useful software.",
+    "Leandro Ordóñez Ante is a Full Stack Data Scientist at Realo (Immoweb) in Gent, Belgium, building pipelines for Belgian real estate listing data.",
   hero: "Making data make sense.",
   intro:
     "I build the systems that turn complex data into something people can actually use.",
   biography:
-    "I’m Leandro, a data engineer with a researcher’s curiosity. My work moves between real-time pipelines, machine learning and the software that brings them into everyday use.",
+    "I’m Leandro, a Full Stack Data Scientist with a researcher’s curiosity. I connect data pipelines, machine learning and useful software.",
   journey:
     "From co-founding BitBang Company in Latin America to a PhD at Ghent University’s IDLab, I’ve followed the same question: how can we get from data to understanding, faster?",
   current:
-    "At Yazzoom in Ghent, I work on AI-driven solutions for industrial processes, with a focus on energy, waste and more sustainable operations.",
-  assumptions: [
-    {
-      placeholder: true,
-      text: "Employment and location are carried over from the existing website and should be confirmed before launch.",
-    },
-  ],
+    "I work at Realo (Immoweb) in Gent, Belgium, building pipelines that gather property listing data from the Belgian real estate market.",
+  assumptions: [],
   socials: [
     { label: "GitHub", href: "https://github.com/LeandroOrdonez/" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/leandroordonez" },

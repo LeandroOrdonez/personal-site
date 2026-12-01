@@ -4,7 +4,7 @@ import { Arrow } from "@/components/Arrow";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Meet Leandro Ordóñez Ante: data engineer at Yazzoom, BitBang Company co-founder and Ghent University PhD working across research and applied engineering.",
+    "Meet Leandro Ordóñez Ante, Full Stack Data Scientist at Realo (Immoweb) in Gent, Belgium, building pipelines for Belgian real estate listing data.",
   alternates: { canonical: "/about" },
 };
 export default function About() {
@@ -34,7 +34,7 @@ export default function About() {
             </strong>
             <small>Colombia → Belgium</small>
           </div>
-          <span>Data engineer & researcher</span>
+          <span>{site.role}</span>
         </div>
         <div className="prose">
           <h2>Hello, I’m Leandro.</h2>

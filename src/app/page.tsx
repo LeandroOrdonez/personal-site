@@ -11,7 +11,7 @@ export default function Home() {
         <div className="hero-heading">
           <div className="hero-role" data-intro>
             <span className="status-dot" />
-            Data engineer. Researcher. Builder.
+            {site.role}
           </div>
           <h1 id="hero-title" data-intro>
             Making data
@@ -27,7 +27,7 @@ export default function Home() {
         </div>
         <DataField />
         <div className="hero-bottom">
-          <span>Based in Ghent, Belgium</span>
+          <span>Based in {site.location}</span>
           <span>PhD in Computer Science Engineering</span>
           <Link
             href="#work"
@@ -135,7 +135,7 @@ export default function Home() {
           </div>
           <div className="about-copy">
             <p>{site.biography}</p>
-            <p>{site.journey}</p>
+            <p>{site.current}</p>
             <Link href="/about" className="text-link">
               A little more about me <Arrow />
             </Link>

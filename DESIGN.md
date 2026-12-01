@@ -1,7 +1,7 @@
 # Leandro Ordóñez Ante
 
 ## Brief
-A personal website connecting data engineering practice, distributed-systems research and practical writing. Audience assumption: engineering collaborators, researchers and prospective employers. English-first redesign with the existing English and Spanish archive preserved locally. Source truth is the owner's current website. No fabricated credentials, metrics, client logos or projects. Existing employment wording needs owner confirmation before launch.
+A personal website connecting data engineering practice, distributed-systems research and practical writing. Audience assumption: engineering collaborators, researchers and prospective employers. English-first redesign with the existing English and Spanish archive preserved locally. Source truth is the owner's website and direct updates. The owner confirmed the current role: Full Stack Data Scientist at Realo (Immoweb) in Gent, Belgium, building pipelines that gather Belgian real estate listing data. No fabricated credentials, metrics, client logos or projects.
 
 ## Concept exploration
 Scores are originality / fit / feasibility / portability (lower portability is better).

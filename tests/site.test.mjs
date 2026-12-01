@@ -62,6 +62,25 @@ for (const route of [
   });
 }
 
+test("the current role is consistent across biographies and search metadata", async () => {
+  const page = await browser.newPage();
+  for (const route of ["/", "/about", "/es-co/about"]) {
+    await page.goto(base + route);
+    const content = await page.locator("main").innerText();
+    assert.match(content, /Full Stack Data Scientist/);
+    assert.match(content, /Realo \(Immoweb\)/);
+    assert.match(content, /Gent, B[eé]lg/);
+    assert.doesNotMatch(content, /Yazzoom/);
+    const person = JSON.parse(await page.locator('script[type="application/ld+json"]').textContent());
+    assert.equal(person.jobTitle, "Full Stack Data Scientist");
+    assert.equal(person.worksFor.name, "Realo (Immoweb)");
+  }
+  await page.goto(base);
+  assert.match(await page.title(), /Full Stack Data Scientist/);
+  assert.match(await page.locator('meta[name="description"]').getAttribute("content"), /Realo \(Immoweb\)/);
+  await page.close();
+});
+
 test("the signature supports keyboard, changes state and restores its initial form", async () => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.goto(base);
