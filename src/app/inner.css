@@ -11,6 +11,7 @@
 .work-cover .art-bottom strong{font-size:95px}
 .work-cover .lattice{height:95%;top:0}
 .work-cover .finance-symbol{inset:16% 35% 15%}
+.work-cover .plotlines-grid{inset:10% 33% 12%}
 .work-body{display:grid;grid-template-columns:1fr 2fr;gap:10%;max-width:1100px;padding-bottom:90px}
 .work-aside{font-size:12px}
 .work-aside>p{color:var(--muted);margin-bottom:20px}
@@ -81,6 +82,7 @@
 .work-cover .art-bottom strong{font-size:48px}
 .work-cover .lattice{height:70%;top:15%}
 .work-cover .finance-symbol{inset:23% 24% 27%}
+.work-cover .plotlines-grid{inset:17% 22% 22%}
 .work-body{display:flex;flex-direction:column;gap:38px;padding-bottom:45px}
 .work-aside{font-size:12px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .work-aside>p{margin:0}

@@ -26,8 +26,10 @@ for (const route of [
   "/phd",
   "/work/explora",
   "/work/myfinance",
+  "/work/plotlines",
   "/es-co/work/explora",
   "/es-co/work/myfinance",
+  "/es-co/work/plotlines",
   ...Object.keys(archive).map((key) => `/${key}`),
 ]) {
   test(`${route} has semantic content, metadata and accessible mobile layout`, async () => {
@@ -95,6 +97,7 @@ test("Spanish mirrors the current pages with translated chrome and equivalent la
     ["/phd", "Menos espera. Más comprensión."],
     ["/work/explora", "EXPLORA"],
     ["/work/myfinance", "MyFinance"],
+    ["/work/plotlines", "Plotlines"],
     ["/ideas/my-finance", "MyFinance: un panel de finanzas personales autoalojado"],
     ["/ideas/interactive-querying-kafka-streams", "Consultas interactivas de datos espaciotemporales con Kafka Streams"],
     ["/ideas/mocking-sensor-data-generator", "Generador de datos de sensores simulados"],
@@ -148,6 +151,9 @@ test("Spanish navigation, project flow and signature stay in the selected langua
   await page.locator('a.project-link[href="/es-co/work/myfinance"]').click();
   await page.waitForURL(base + "/es-co/work/myfinance");
   assert.equal(await page.getByRole("link", { name: "Ver el código fuente", exact: true }).getAttribute("href"), "https://github.com/LeandroOrdonez/myfinance");
+  await page.locator(".next-project").click();
+  await page.waitForURL(base + "/es-co/work/plotlines");
+  assert.equal(await page.getByRole("link", { name: "Visitar plotlines.art", exact: true }).getAttribute("href"), "https://plotlines.art");
   await page.locator(".next-project").click();
   await page.waitForURL(base + "/es-co/work/explora");
   await page.close();

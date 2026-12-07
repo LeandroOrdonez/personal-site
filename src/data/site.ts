@@ -99,6 +99,38 @@ export const projects = [
       },
     ],
   },
+  {
+    slug: "plotlines",
+    title: "Plotlines",
+    category: "Personal project · Full-stack engineering",
+    year: "2026",
+    artwork: "plotlines",
+    summary:
+      "Meaningful words in. Geometric artwork out.",
+    description:
+      "A small shop that turns meaningful text into deterministic geometric artwork, printed on posters, notebooks and tote bags.",
+    stack: ["Next.js", "TypeScript", "Stripe", "Printful", "Cloudflare R2"],
+    link: "https://plotlines.art",
+    linkLabel: "Visit plotlines.art",
+    sections: [
+      {
+        title: "Words as data",
+        text: "People arrive with a text that already means something: vows, a poem, a letter, a passage from their own writing. Plotlines analyzes that text — word count, sentence structure, sentiment, vocabulary richness, punctuation — and turns those measurements into the composition of a geometric artwork.",
+      },
+      {
+        title: "Deterministic, not generated",
+        text: "The artwork is not AI-prompted and not template-based. The same text always produces the same piece in the chosen style — Mondrian, Bauhaus, Minimalist or Shan Shui, a procedural Chinese ink landscape adapted from Ling Dong Huang's {Shan, Shui}* — each with its own curated color palettes. The algorithm, not a model, is the author.",
+      },
+      {
+        title: "What you see is what ships",
+        text: "The preview on screen is the product being sold. The browser renders the piece as SVG; on checkout the same artwork is rasterized server-side into a high-DPI, print-ready PNG, stored in Cloudflare R2 and sent to Printful for print-on-demand fulfillment. Stripe handles payment and Resend sends the order confirmation.",
+      },
+      {
+        title: "What shipped",
+        text: "Plotlines is live at plotlines.art: paste a text, pick a style and palette, generate the piece, order a framed poster, a hardcover notebook or a canvas tote. The whole flow is designed to happen in a single visit.",
+      },
+    ],
+  },
 ] as const;
 
 export const publications = [

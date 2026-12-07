@@ -16,6 +16,20 @@ export function Artwork({ kind, locale = "en" }: { kind: string; locale?: Locale
         </div>
       </div>
     );
+  if (kind === "plotlines")
+    return (
+      <div className="artwork plotlines-art" role="img" aria-label={es ? "Composición geométrica estilo Mondrian del proyecto Plotlines" : "Mondrian-style geometric artwork for Plotlines"}>
+        <div className="art-top">
+          <span>{es ? "Tus palabras," : "Your words,"}<br />{es ? "convertidas en forma." : "made into form."}</span>
+          <span>{es ? "Texto" : "Text"} → {es ? "Arte" : "Art"}<br />{es ? "Determinista" : "Deterministic"}</span>
+        </div>
+        <div className="plotlines-grid" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /></div>
+        <div className="art-bottom">
+          <strong>Plotlines<span>↗</span></strong>
+          <span>{es ? "Tus palabras, visualizadas para siempre." : "Your words, visualized forever."}</span>
+        </div>
+      </div>
+    );
   return (
     <div className="artwork explora-art" role="img" aria-label={es ? "Ilustración conceptual de EXPLORA con una cuadrícula multidimensional" : "EXPLORA conceptual artwork showing a multidimensional grid"}>
       <div className="art-top">

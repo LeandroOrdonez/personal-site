@@ -63,6 +63,31 @@ const projectTranslations = {
       },
     ],
   },
+  plotlines: {
+    category: "Proyecto personal · Ingeniería full stack",
+    summary: "Palabras con significado adentro. Arte geométrico afuera.",
+    description: "Una pequeña tienda que convierte textos significativos en arte geométrico determinista, impreso en pósters, libretas y bolsas de tela.",
+    stack: ["Next.js", "TypeScript", "Stripe", "Printful", "Cloudflare R2"],
+    linkLabel: "Visitar plotlines.art",
+    sections: [
+      {
+        title: "Las palabras como datos",
+        text: "Las personas llegan con un texto que ya significa algo: votos, un poema, una carta, un pasaje de su propia escritura. Plotlines analiza ese texto — número de palabras, estructura de las oraciones, sentimiento, riqueza del vocabulario, puntuación — y convierte esas medidas en la composición de una pieza de arte geométrico.",
+      },
+      {
+        title: "Determinista, no generado",
+        text: "La pieza no se genera con IA ni parte de plantillas. El mismo texto siempre produce la misma obra en el estilo elegido — Mondrian, Bauhaus, Minimalista o Shan Shui, un paisaje procedimental de tinta china adaptado de {Shan, Shui}* de Ling Dong Huang — cada uno con sus propias paletas de color curadas. El algoritmo, no un modelo, es el autor.",
+      },
+      {
+        title: "Lo que ves es lo que llega",
+        text: "La vista previa en pantalla es el producto que se vende. El navegador dibuja la pieza como SVG; al pagar, la misma obra se rasteriza en el servidor a un PNG de alta resolución listo para imprenta, se guarda en Cloudflare R2 y se envía a Printful para su impresión bajo demanda. Stripe procesa el pago y Resend envía la confirmación del pedido.",
+      },
+      {
+        title: "Lo que quedó funcionando",
+        text: "Plotlines está en línea en plotlines.art: pega un texto, elige un estilo y una paleta, genera la pieza y pide un póster enmarcado, una libreta de tapa dura o una bolsa de tela. Todo el flujo está pensado para ocurrir en una sola visita.",
+      },
+    ],
+  },
 };
 
 export const projectsEs = projects.map((project) => ({ ...project, ...projectTranslations[project.slug] }));

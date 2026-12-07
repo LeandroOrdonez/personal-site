@@ -72,6 +72,7 @@ h2{font-size:var(--section);line-height:1.07;letter-spacing:-.05em}
 .artwork{position:relative;overflow:hidden;border-radius:var(--radius);aspect-ratio:1.25;display:flex;flex-direction:column;justify-content:space-between;padding:28px;transition:clip-path .6s var(--ease);clip-path:inset(0 round 8px)}
 .explora-art{background:var(--curtain);color:#49359c}
 .finance-art{background:var(--green);color:#3b4525;aspect-ratio:1.05}
+.plotlines-art{background:#efece4;color:#2b2b26}
 .art-top{font-size:12px;line-height:1.5;display:flex;justify-content:space-between;position:relative;z-index:2}
 .art-top span+span{text-align:right}
 .lattice{position:absolute;width:100%;left:0;top:15%;height:66%;transition:scale .65s var(--ease),rotate .65s var(--ease)}
@@ -88,6 +89,11 @@ h2{font-size:var(--section);line-height:1.07;letter-spacing:-.05em}
 .finance-symbol span:nth-child(1),.finance-symbol span:nth-child(7){height:23%}
 .finance-symbol span:nth-child(2),.finance-symbol span:nth-child(6){height:51%}
 .finance-symbol span:nth-child(3),.finance-symbol span:nth-child(5){height:77%}
+.plotlines-grid{position:absolute;inset:19% 24% 26%;display:grid;grid-template-columns:1.6fr 1fr 1.3fr;grid-template-rows:1.4fr 1fr 1.2fr;gap:6px;background:currentColor;border:6px solid currentColor;transition:rotate .6s var(--ease)}
+.plotlines-grid span{background:#efece4}
+.plotlines-grid span:nth-child(1){grid-column:span 2;background:#cf4c33}
+.plotlines-grid span:nth-child(4){grid-column:span 2;background:#3e56a8}
+.plotlines-grid span:nth-child(6){background:#e3b44a}
 .research-section{padding-block:10px 106px}
 .heading-description{font-size:14px;color:var(--muted);margin-top:15px}
 .publication-row{display:grid;grid-template-columns:72px 1.8fr 1fr 24px;gap:26px;padding:28px 0;border-top:1px solid var(--line);align-items:center;transition:background .3s,padding .3s var(--ease)}
@@ -141,6 +147,7 @@ a:hover>.arrow,.project-link:hover .project-title>.arrow,.note-feature:hover .ar
 .project-link:hover .artwork{clip-path:inset(5px round 8px)}
 .project-link:hover .lattice{scale:1.04;rotate:-2deg}
 .project-link:hover .finance-symbol{rotate:8deg}
+.project-link:hover .plotlines-grid{rotate:-2deg}
 .publication-row:hover{background:#eceee6;padding-inline:12px}
 .thesis-link:hover .thesis-icon{translate:0 -4px}
 .footer-bottom a:hover{text-decoration:underline}
@@ -247,7 +254,7 @@ a:active,button:active{opacity:.7}
 *,*::before,*::after{animation:none!important;transition:none!important}
 .arrow{translate:none!important}
 .brand svg,.nav-link span,.thesis-icon,.scroll-link svg{translate:none!important}
-.lattice,.finance-symbol{scale:1!important;rotate:none!important}
+.lattice,.finance-symbol,.plotlines-grid{scale:1!important;rotate:none!important}
 a:hover{text-decoration:underline}
 }
 
