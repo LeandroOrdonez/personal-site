@@ -3,6 +3,8 @@ export const site = {
   shortName: "Leandro Ordóñez",
   role: "Full Stack Data Scientist",
   employer: "Realo (Immoweb)",
+  employerUrl: "https://www.immoweb.be/en",
+  portrait: "/archive-assets/f3e8a6b6d849b5c7.webp",
   location: "Gent, Belgium",
   url: "https://leandro.ordonez.tech",
   email: "leandro.ordonez.ante@gmail.com",

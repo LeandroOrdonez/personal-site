@@ -64,6 +64,27 @@ for (const route of [
   });
 }
 
+test("About pages show the original portrait and link the employer in research-to-practice copy", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  for (const [route, heading, alt] of [
+    ["/about", "From research to practice", "Portrait of Leandro Ordóñez Ante"],
+    ["/es-co/about", "De la investigación a la práctica", "Retrato de Leandro Ordóñez Ante"],
+  ]) {
+    await page.goto(base + route);
+    const link = page.getByRole("link", { name: "Realo (Immoweb)", exact: true });
+    assert.equal(await link.getAttribute("href"), "https://www.immoweb.be/en");
+    assert.equal(await link.evaluate((el) => el.parentElement.previousElementSibling.textContent), heading);
+    const portrait = page.getByRole("img", { name: alt, exact: true });
+    await portrait.scrollIntoViewIfNeeded();
+    await portrait.evaluate((image) => image.decode());
+    assert.match(await portrait.getAttribute("src"), /f3e8a6b6d849b5c7/);
+    assert.equal(await portrait.getAttribute("width"), "713");
+    assert.equal(await portrait.getAttribute("height"), "713");
+    assert.equal(await portrait.evaluate((image) => image.naturalWidth > 0), true);
+  }
+  await page.close();
+});
+
 test("Spanish mirrors the current pages with translated chrome and equivalent language links", async () => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   const pairs = [
