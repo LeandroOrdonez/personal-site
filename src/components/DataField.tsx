@@ -254,6 +254,29 @@ export function DataField({ locale = "en" }: { locale?: Locale }) {
         g!.strokeStyle = ink;
         g!.lineWidth = 0.8;
         g!.stroke(hex.path);
+        const cu = na * calm;
+        if (cu > 0.01) {
+          const faces = [[2, 1, 0], [2, 3, 4], [4, 5, 0]];
+          const al = [0.05, 0.09, 0.13];
+          hex.cells.forEach((c) => {
+            const cx = (c.v[0][0] + c.v[2][0] + c.v[4][0]) / 3;
+            const cy = (c.v[0][1] + c.v[2][1] + c.v[4][1]) / 3;
+            for (let f = 0; f < 3; f++) {
+              g!.globalAlpha = cu * al[f];
+              g!.beginPath();
+              g!.moveTo(cx, cy);
+              faces[f].forEach((k) => g!.lineTo(c.v[k][0], c.v[k][1]));
+              g!.closePath();
+              g!.fill();
+            }
+            g!.globalAlpha = cu * 0.14;
+            g!.strokeStyle = ink;
+            g!.lineWidth = 0.7;
+            g!.beginPath();
+            [2, 4, 0].forEach((k) => { g!.moveTo(cx, cy); g!.lineTo(c.v[k][0], c.v[k][1]); });
+            g!.stroke();
+          });
+        }
       }
       for (let c = 0; c < 2; c++) {
         g!.strokeStyle = c ? acc : ink;
