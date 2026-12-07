@@ -4,7 +4,9 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Motion } from "@/components/Motion";
 import { site } from "@/data/site";
-import "./globals.css";
+import { siteEs } from "@/data/site-es";
+import { localizedMetadata, type Locale } from "@/lib/i18n";
+import "@/app/globals.css";
 
 const sans = Manrope({
   variable: "--font-sans",
@@ -17,30 +19,19 @@ const mono = IBM_Plex_Mono({
   weight: "400",
   display: "swap",
 });
-export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
-  title: {
-    default: `${site.name} | ${site.role}`,
-    template: "%s | Leandro Ordóñez Ante",
-  },
-  description: site.description,
-  alternates: { canonical: "./" },
-  openGraph: {
-    type: "website",
-    siteName: site.shortName,
-    title: "Leandro Ordóñez Ante",
-    description: site.description,
-    images: [{ url: "/og.png", width: 1200, height: 630 }],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: site.shortName,
-    description: site.description,
-    images: ["/og.png"],
-  },
-};
+export function siteMetadata(locale: Locale): Metadata {
+  const content = locale === "es" ? siteEs : site;
+  return {
+    ...localizedMetadata("/", locale, `${site.name} | ${site.role}`, content.description),
+    metadataBase: new URL(site.url),
+    title: {
+      default: `${site.name} | ${site.role}`,
+      template: "%s | Leandro Ordóñez Ante",
+    },
+  };
+}
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export function SiteLayout({ children, locale }: { children: React.ReactNode; locale: Locale }) {
   const person = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -52,17 +43,17 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     sameAs: site.socials.map((s) => s.href),
   };
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable}`}>
+    <html lang={locale === "es" ? "es-CO" : "en"} className={`${sans.variable} ${mono.variable}`}>
       <body>
         <a className="skip-link" href="#main">
-          Skip to content
+          {locale === "es" ? "Saltar al contenido" : "Skip to content"}
         </a>
         <div id="curtain" aria-hidden="true" />
-        <Header />
+        <Header locale={locale} />
         <main id="main" tabIndex={-1}>
           {children}
         </main>
-        <Footer />
+        <Footer locale={locale} />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

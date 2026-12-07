@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import { pointAt } from "@/lib/points";
 
-export function DataField() {
+import type { Locale } from "@/lib/i18n";
+
+export function DataField({ locale = "en" }: { locale?: Locale }) {
+  const es = locale === "es";
   const root = useRef<HTMLDivElement>(null);
   const state = useRef({ phase: 1 });
   const [structured, setStructured] = useState(true);
@@ -67,14 +70,14 @@ export function DataField() {
   return (
     <div className="data-field" ref={root}>
       <div className="field-top">
-        <span>A study in dimensions</span>
+        <span>{es ? "Un estudio en dimensiones" : "A study in dimensions"}</span>
         <span aria-hidden="true">x / y / z</span>
       </div>
       <svg
         className="point-sculpture"
         viewBox="0 0 480 440"
         role="img"
-        aria-label="Generative point sculpture illustrating data resolving into an ordered toroidal surface"
+        aria-label={es ? "Escultura generativa de puntos que muestra datos organizándose en una superficie toroidal" : "Generative point sculpture illustrating data resolving into an ordered toroidal surface"}
       >
         <path
           d="M30 260 240 365 450 260M240 365V58"
@@ -98,7 +101,7 @@ export function DataField() {
         })}
       </svg>
       <div className="field-bottom">
-        <span className="field-caption">Complexity, in perspective.</span>
+        <span className="field-caption">{es ? "La complejidad, en perspectiva." : "Complexity, in perspective."}</span>
         <button
           onClick={toggle}
           aria-pressed={!structured}
@@ -117,7 +120,7 @@ export function DataField() {
               strokeWidth="1.3"
             />
           </svg>
-          {structured ? "Disperse" : "Resolve"}
+          {structured ? (es ? "Dispersar" : "Disperse") : (es ? "Ordenar" : "Resolve")}
         </button>
       </div>
     </div>

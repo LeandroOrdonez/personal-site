@@ -26,6 +26,8 @@ for (const route of [
   "/phd",
   "/work/explora",
   "/work/myfinance",
+  "/es-co/work/explora",
+  "/es-co/work/myfinance",
   ...Object.keys(archive).map((key) => `/${key}`),
 ]) {
   test(`${route} has semantic content, metadata and accessible mobile layout`, async () => {
@@ -61,6 +63,114 @@ for (const route of [
     await page.close();
   });
 }
+
+test("Spanish mirrors the current pages with translated chrome and equivalent language links", async () => {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  const pairs = [
+    ["", "Haciendo que los datos cobren sentido."],
+    ["/about", "La curiosidad es el hilo conductor."],
+    ["/ideas", "Un cuaderno de trabajo."],
+    ["/publications", "Investigar es conversar."],
+    ["/phd", "Menos espera. Más comprensión."],
+    ["/work/explora", "EXPLORA"],
+    ["/work/myfinance", "MyFinance"],
+    ["/ideas/my-finance", "MyFinance: un panel de finanzas personales autoalojado"],
+    ["/ideas/interactive-querying-kafka-streams", "Consultas interactivas de datos espaciotemporales con Kafka Streams"],
+    ["/ideas/mocking-sensor-data-generator", "Generador de datos de sensores simulados"],
+    ["/ideas/common-procedures-and-troubleshooting", "Procedimientos habituales y resolución de problemas"],
+    ["/ideas/continuous-aggregation-kafka-streams", "Agregación continua en Kafka Streams"],
+  ];
+  for (const [path, heading] of pairs) {
+    const spanish = `/es-co${path}`;
+    const english = path || "/";
+    await page.goto(base + spanish);
+    assert.equal(await page.locator("html").getAttribute("lang"), "es-CO");
+    assert.equal((await page.locator("h1").innerText()).replace(/\s+/g, " "), heading);
+    assert.equal(await page.locator(".archive-language-nav").count(), 0);
+    assert.equal(await page.locator(".header nav").getAttribute("aria-label"), "Navegación principal");
+    assert.equal(await page.locator(".brand").getAttribute("href"), "/es-co");
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), `https://leandro.ordonez.tech${spanish}`);
+    assert.equal(await page.locator('link[hreflang="en"]').getAttribute("href"), `https://leandro.ordonez.tech${english === "/" ? "" : english}`);
+    assert.equal(await page.locator('meta[property="og:locale"]').getAttribute("content"), "es_CO");
+    assert.equal(await page.locator(".footer").getByRole("link", { name: "English", exact: true }).getAttribute("href"), english);
+    const englishLinks = await page.locator('.header a[href^="/"], main a[href^="/"]').evaluateAll((links) => links.map((link) => link.getAttribute("href")).filter((href) => !href.startsWith("/es-co") && !href.startsWith("/archive-assets/")));
+    assert.deepEqual(englishLinks, [], spanish);
+    await page.goto(base + english);
+    assert.equal(await page.locator(".footer").getByRole("link", { name: "Español", exact: true }).getAttribute("href"), spanish);
+  }
+  await page.goto(base + "/es-co/work/myfinance");
+  await page.getByRole("link", { name: "English", exact: true }).click();
+  await page.waitForURL(base + "/work/myfinance");
+  assert.equal(await page.locator("html").getAttribute("lang"), "en");
+  await page.getByRole("link", { name: "Español", exact: true }).click();
+  await page.waitForURL(base + "/es-co/work/myfinance");
+  assert.equal(await page.locator("html").getAttribute("lang"), "es-CO");
+  await page.getByRole("link", { name: "Leer el artículo original completo de MyFinance" }).click();
+  await page.waitForURL(base + "/es-co/ideas/my-finance");
+  assert.match(await page.locator(".archive-prose").innerText(), /Quería una herramienta de finanzas personales/);
+  await page.close();
+});
+
+test("Spanish navigation, project flow and signature stay in the selected language", async () => {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.goto(base + "/es-co");
+  await page.keyboard.press("Tab");
+  assert.equal(await page.evaluate(() => document.activeElement.textContent), "Saltar al contenido");
+  await page.getByRole("button", { name: "Dispersar", exact: true }).click();
+  assert.equal(await page.getByRole("button", { name: "Ordenar", exact: true }).getAttribute("aria-pressed"), "true");
+  await page.getByRole("link", { name: "Sobre mí", exact: true }).click();
+  await page.waitForURL(base + "/es-co/about");
+  assert.equal(await page.getByRole("link", { name: "Sobre mí", exact: true }).getAttribute("aria-current"), "page");
+  await page.getByRole("link", { name: "Proyectos", exact: true }).click();
+  await page.waitForURL(base + "/es-co#work");
+  assert.ok(await page.locator("#curtain").evaluate((el) => getComputedStyle(el).visibility === "hidden"));
+  await page.locator('a.project-link[href="/es-co/work/myfinance"]').click();
+  await page.waitForURL(base + "/es-co/work/myfinance");
+  assert.equal(await page.getByRole("link", { name: "Ver el código fuente", exact: true }).getAttribute("href"), "https://github.com/LeandroOrdonez/myfinance");
+  await page.locator(".next-project").click();
+  await page.waitForURL(base + "/es-co/work/explora");
+  await page.close();
+});
+
+test("Spanish archives preserve code samples, image assets and reference links", async () => {
+  const page = await browser.newPage();
+  for (const key of Object.keys(archive).filter((key) => !key.startsWith("es-co"))) {
+    await page.goto(`${base}/${key}`);
+    const code = await page.locator("pre").allTextContents();
+    const images = await page.locator(".archive-prose img").evaluateAll((images) => images.map((img) => img.getAttribute("src")));
+    const references = await page.locator('.archive-prose a[href^="http"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")).sort());
+    await page.goto(`${base}/es-co/${key}`);
+    assert.deepEqual(await page.locator("pre").allTextContents(), code, key);
+    assert.deepEqual(await page.locator(".archive-prose img").evaluateAll((images) => images.map((img) => img.getAttribute("src"))), images, key);
+    assert.deepEqual(await page.locator('.archive-prose a[href^="http"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")).sort()), references, key);
+  }
+  await page.close();
+});
+
+test("the original MyFinance write-up is linked from its project, not a scrapbook closing note", async () => {
+  const page = await browser.newPage({ reducedMotion: "reduce" });
+  await page.goto(base + "/work/myfinance");
+  const link = page.getByRole("link", {
+    name: "Read the full original MyFinance write-up",
+    exact: true,
+  });
+  assert.equal(await link.getAttribute("href"), "/ideas/my-finance");
+  await link.click();
+  await page.waitForURL("**/ideas/my-finance");
+  assert.match(await page.locator("h1").innerText(), /MyFinance/);
+  await page.goto(base + "/ideas");
+  assert.doesNotMatch(
+    await page.locator("main").innerText(),
+    /Original notes, preserved in full|alongside the new project overview/,
+  );
+  assert.equal(await page.locator(".archive-note").count(), 0);
+  await page.goto(base + "/work/explora");
+  assert.equal(await page.getByRole("link", {
+    name: "Read the full original MyFinance write-up",
+    exact: true,
+  }).count(), 0);
+  await page.close();
+});
 
 test("the current role is consistent across biographies and search metadata", async () => {
   const page = await browser.newPage();
@@ -163,6 +273,20 @@ test("missing pages return a genuine 404 with a route home", async () => {
   await page.close();
 });
 
+test("Spanish content and navigation render without JavaScript and unknown routes stay 404", async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  await page.goto(base + "/es-co");
+  assert.equal(await page.locator("html").getAttribute("lang"), "es-CO");
+  assert.match(await page.locator("h1").innerText(), /Haciendo que/);
+  assert.equal(await page.locator(".skip-link").innerText(), "Saltar al contenido");
+  await page.getByRole("link", { name: "Sobre mí", exact: true }).click();
+  assert.match(await page.locator("h1").innerText(), /La curiosidad/);
+  for (const path of ["/es-co/not-a-page", "/es-co/work/missing", "/es-co/ideas/missing", "/ideas/missing", "/work/missing"]) {
+    assert.equal((await page.goto(base + path)).status(), 404, path);
+  }
+  await page.close();
+});
+
 test("reduced motion remains still and starts with a skip link", async () => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.goto(base);
@@ -181,7 +305,7 @@ test("compositions fit small phones, tablets and wide desktop screens", async ()
   const page = await browser.newPage();
   for (const width of [320, 768, 1024, 1920]) {
     await page.setViewportSize({ width, height: 1000 });
-    for (const route of ["/", "/about", "/work/myfinance", "/not-a-page"]) {
+    for (const route of ["/", "/about", "/work/myfinance", "/not-a-page", "/es-co", "/es-co/about", "/es-co/work/myfinance", "/es-co/phd", "/es-co/publications", "/es-co/ideas"]) {
       await page.goto(base + route);
       assert.equal(
         await page.evaluate(

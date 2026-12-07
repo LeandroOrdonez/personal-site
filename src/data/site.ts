@@ -74,6 +74,10 @@ export const projects = [
     stack: ["Python", "FastAPI", "React", "SQLite", "Pandas"],
     link: "https://github.com/LeandroOrdonez/myfinance",
     linkLabel: "View the source",
+    writeup: {
+      href: "/ideas/my-finance",
+      label: "Read the full original MyFinance write-up",
+    },
     sections: [
       {
         title: "A practical frustration",
