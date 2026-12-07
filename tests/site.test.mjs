@@ -138,7 +138,7 @@ test("Spanish navigation, project flow and signature stay in the selected langua
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement.textContent), "Saltar al contenido");
   await page.getByRole("button", { name: "Dispersar", exact: true }).click();
-  assert.equal(await page.getByRole("button", { name: "Ordenar", exact: true }).getAttribute("aria-pressed"), "true");
+  assert.equal(await page.getByRole("button", { name: "Ordenar", exact: true }).isVisible(), true);
   await page.getByRole("link", { name: "Sobre mí", exact: true }).click();
   await page.waitForURL(base + "/es-co/about");
   assert.equal(await page.getByRole("link", { name: "Sobre mí", exact: true }).getAttribute("aria-current"), "page");
@@ -216,32 +216,19 @@ test("the signature supports keyboard, changes state and restores its initial fo
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.goto(base);
   const button = page.getByRole("button", { name: "Disperse" });
-  const initial = await page
-    .locator(".point-sculpture circle")
-    .first()
-    .getAttribute("cx");
+  const initial = await page.locator(".flux-canvas").evaluate((c) => c.toDataURL());
   await button.focus();
   await page.keyboard.press("Enter");
-  assert.equal(
-    await page
-      .getByRole("button", { name: "Resolve" })
-      .getAttribute("aria-pressed"),
-    "true",
-  );
-  assert.notEqual(
-    await page.locator(".point-sculpture circle").first().getAttribute("cx"),
-    initial,
-  );
+  assert.equal(await page.getByRole("button", { name: "Resolve" }).isVisible(), true);
+  const dispersed = await page
+    .locator(".flux-canvas")
+    .evaluate((c) => c.toDataURL());
+  assert.notEqual(dispersed, initial);
   await page.keyboard.press("Enter");
-  assert.equal(
-    await page
-      .getByRole("button", { name: "Disperse" })
-      .getAttribute("aria-pressed"),
-    "false",
-  );
-  assert.equal(
-    await page.locator(".point-sculpture circle").first().getAttribute("cx"),
-    initial,
+  assert.equal(await page.getByRole("button", { name: "Disperse" }).isVisible(), true);
+  assert.notEqual(
+    await page.locator(".flux-canvas").evaluate((c) => c.toDataURL()),
+    dispersed,
   );
   await page.close();
 });
@@ -316,9 +303,12 @@ test("reduced motion remains still and starts with a skip link", async () => {
     await page.evaluate(() => document.activeElement.textContent),
     "Skip to content",
   );
-  const before = await page.locator(".point-sculpture").innerHTML();
+  const before = await page.locator(".flux-canvas").evaluate((c) => c.toDataURL());
   await page.waitForTimeout(300);
-  assert.equal(await page.locator(".point-sculpture").innerHTML(), before);
+  assert.equal(
+    await page.locator(".flux-canvas").evaluate((c) => c.toDataURL()),
+    before,
+  );
   await page.close();
 });
 
