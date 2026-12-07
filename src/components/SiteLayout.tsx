@@ -45,6 +45,11 @@ export function SiteLayout({ children, locale }: { children: React.ReactNode; lo
   return (
     <html lang={locale === "es" ? "es-CO" : "en"} className={`${sans.variable} ${mono.variable}`}>
       <body>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try{if(localStorage.getItem("theme")==="midnight")document.documentElement.dataset.theme="midnight"}catch(e){}`,
+          }}
+        />
         <a className="skip-link" href="#main">
           {locale === "es" ? "Saltar al contenido" : "Skip to content"}
         </a>

@@ -339,11 +339,14 @@ export function DataField({ locale = "en" }: { locale?: Locale }) {
     intersect.observe(cv);
     const change = () => { theme(); if (media.matches) draw(); };
     media.addEventListener("change", change);
+    const themeObs = new MutationObserver(change);
+    themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     gsap.ticker.add(tick);
     return () => {
       api.current = null;
       resize.disconnect();
       intersect.disconnect();
+      themeObs.disconnect();
       media.removeEventListener("change", change);
       gsap.ticker.remove(tick);
     };

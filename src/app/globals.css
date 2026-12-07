@@ -4,6 +4,15 @@
 
 :root{--ground:#f5f5f2;--ink:#20221f;--muted:#62645e;--line:#d8dad2;--accent:#6552c8;--curtain:#ded9f3;--green:#e3e9b4;--gutter:clamp(22px,3.8vw,64px);--ease:cubic-bezier(.215,.61,.355,1);--radius:8px;--display:clamp(3.5rem,7.65vw,8rem);--section:clamp(2.35rem,4.2vw,4.5rem)}
 
+[data-theme="midnight"]{--ground:#13285a;--ink:#ecd6dc;--muted:#bc9aa9;--line:#3a4e80;--accent:#ff5a12;--curtain:#ecd6dc;--green:#0d1b3f}
+[data-theme="midnight"] ::selection{background:var(--accent);color:var(--ground)}
+[data-theme="midnight"] .explora-art,[data-theme="midnight"] .bio-block,[data-theme="midnight"] .thesis-cover{color:#13285a}
+[data-theme="midnight"] .finance-art{color:#ecd6dc}
+[data-theme="midnight"] .about-location,[data-theme="midnight"] .about-copy>p+p,[data-theme="midnight"] .toolkit>span{color:#5e3a52}
+[data-theme="midnight"] .toolkit{border-top-color:#b9879c}
+[data-theme="midnight"] .publication-row:hover{background:#1a3266}
+[data-theme="midnight"] .archive-prose pre,[data-theme="midnight"] .archive-prose blockquote{background:#1a3266}
+
 *{box-sizing:border-box}
 html{scroll-padding-top:24px}
 body{margin:0;background:var(--ground);color:var(--ink);font-family:var(--font-sans),sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
@@ -31,6 +40,8 @@ main:focus{outline:none}
 .nav-link[aria-current=page]::after{scale:1}
 .contact-button{display:flex;align-items:center;gap:24px;padding:10px 19px;border:1px solid var(--line);border-radius:40px;font-size:13px;transition:background .3s,color .3s}
 .contact-button .arrow{width:16px}
+.theme-toggle{display:flex;align-items:center;justify-content:center;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);cursor:pointer;transition:border-color .3s,rotate .4s var(--ease)}
+.theme-toggle svg{display:block}
 .hero{position:relative;min-height:680px;padding-top:62px;display:grid;grid-template-columns:1.18fr 1fr;align-items:start;column-gap:12px}
 .hero-heading{position:relative;z-index:1}
 .hero-role{font-size:12px;display:flex;gap:9px;align-items:center;margin-bottom:30px}
@@ -125,6 +136,7 @@ h2{font-size:var(--section);line-height:1.07;letter-spacing:-.05em}
 a:hover>.arrow,.project-link:hover .project-title>.arrow,.note-feature:hover .arrow{translate:4px -3px}
 .scroll-link:hover svg{translate:0 4px}
 .field-toggle:hover{background:var(--curtain)}
+.theme-toggle:hover{rotate:90deg}
 .field-toggle:hover svg{rotate:90deg}
 .project-link:hover .artwork{clip-path:inset(5px round 8px)}
 .project-link:hover .lattice{scale:1.04;rotate:-2deg}

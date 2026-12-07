@@ -24,7 +24,7 @@ Screenshot: Oversized black headline beside a violet point sculpture on a pale m
 
 ## Art direction
 Physical scene: A colleague opening a researcher's personal site in daylight, reading thoughtfully rather than watching a cinematic showreel. Light mineral ground supports reading; a dark biography section changes the rhythm.
-Palette: ground #f5f5f2; ink #20221f; muted #62645e; line #d8dad2; accent #6552c8; curtain #ded9f3. Secondary project field uses #e3e9b4, derived from the diagram's annotation highlight, not a second CTA color.
+Palette: ground #f5f5f2; ink #20221f; muted #62645e; line #d8dad2; accent #6552c8; curtain #ded9f3. Secondary project field uses #e3e9b4, derived from the diagram's annotation highlight, not a second CTA color. Alternative theme (`data-theme="midnight"`, header toggle, persisted in localStorage): navy #13285A ground, pink #ECD6DC ink and curtain fields, orange #FF5A12 accent.
 Type: Google Fonts Manrope, display and text, 400/500/600/700/800; IBM Plex Mono, labels and actual technical categories, 400. Both self-hosted with next/font. Display clamp(3.4rem, 7.7vw, 8rem), leading .98, tracking -.065em; section clamp(2.6rem,4.6vw,4.7rem), leading 1.04, tracking -.05em; body 17px/1.6, tracking -.01em; UI 13px/1.45.
 Grid: 12 columns, 32px gutters, max-width 1560px; 4 columns and 22px gutters on phones. Align hero, section headings and footer to the same left edge. Rhythm: hero 700px; work spacious; publications compact; about generous; footer quiet.
 Shape: 8px surface radius; pills only for topic chips and the primary contact action.
