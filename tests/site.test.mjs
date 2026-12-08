@@ -66,6 +66,60 @@ for (const route of [
   });
 }
 
+test("publications feature doctoral research before the papers in both languages", async () => {
+  const page = await browser.newPage({ javaScriptEnabled: false });
+  for (const [prefix, heading, papers, explore, pdf] of [
+    ["", "Doctoral research", "Journal & conference papers", "Explore the research", "Read the dissertation (PDF)"],
+    ["/es-co", "Investigación doctoral", "Artículos de revistas y congresos", "Explora la investigación", "Leer la tesis (PDF en inglés)"],
+  ]) {
+    assert.equal((await page.goto(`${base}${prefix}/publications`)).status(), 200);
+    const feature = page.getByRole("region", { name: heading, exact: true });
+    assert.equal(await feature.getByRole("heading", { level: 2, name: heading, exact: true }).count(), 1);
+    assert.equal(await feature.getByRole("heading", { level: 3 }).count(), 1);
+    assert.match(await feature.innerText(), /IDLab/);
+    assert.equal(await feature.getByRole("link", { name: explore, exact: true }).getAttribute("href"), `${prefix}/phd`);
+    assert.equal(await feature.getByRole("link", { name: pdf, exact: true }).getAttribute("href"), "https://cloud.ilabt.imec.be/index.php/s/83jpXHMdsQ4Cem9");
+    assert.equal(await page.getByRole("region", { name: papers, exact: true }).count(), 1);
+    assert.equal(await page.locator(".doctoral-feature").evaluate((el) => el.nextElementSibling.classList.contains("archive")), true);
+    assert.ok(await page.locator(".publication-row h3").count() > 0);
+    for (const width of [320, 768, 1440]) {
+      await page.setViewportSize({ width, height: 900 });
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      assert.equal(await feature.getByRole("link", { name: explore, exact: true }).isVisible(), true);
+    }
+    await feature.getByRole("link", { name: explore, exact: true }).click();
+    await page.waitForURL(`${base}${prefix}/phd`);
+  }
+  await page.close();
+});
+
+test("aggregation gist listings render locally in both languages without JavaScript", async () => {
+  const listings = JSON.parse(readFileSync(new URL("../src/data/aggregation-listings.json", import.meta.url), "utf8"));
+  const page = await browser.newPage({ javaScriptEnabled: false, viewport: { width: 320, height: 844 } });
+  const githubRequests = [];
+  await page.route(/https:\/\/(gist\.github\.com|gist\.githubusercontent\.com|api\.github\.com)\//, (route) => {
+    githubRequests.push(route.request().url());
+    return route.abort();
+  });
+  for (const locale of ["", "/es-co"]) {
+    assert.equal((await page.goto(`${base}${locale}/ideas/continuous-aggregation-kafka-streams`)).status(), 200);
+    assert.deepEqual(await page.locator(".source-listing code").allTextContents(), listings.files.map((file) => file.code));
+    for (const [index, file] of listings.files.entries()) {
+      const listing = page.locator(".source-listing").nth(index);
+      assert.equal(await listing.locator("pre").getAttribute("tabindex"), "0");
+      assert.equal(await listing.getByRole("region", { name: file.name, exact: true }).count(), 1);
+      assert.equal(await listing.locator("figcaption span").textContent(), file.name);
+      assert.equal(await listing.getByRole("link", { name: locale ? "Ver en GitHub Gist" : "View on GitHub Gist" }).getAttribute("href"), `${listings.gist}#file-${file.name.toLowerCase().replaceAll(".", "-")}`);
+    }
+    assert.equal(await page.locator(".source-listing code > *").count(), 0);
+    assert.equal(await page.locator('.archive-prose a[href$="#file-jsonpojoserializer-java"]').count(), 1);
+    assert.equal(await page.locator('.archive-prose a[href$="#file-jsonpojodeserializer-java"]').count(), 1);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  }
+  assert.deepEqual(githubRequests, []);
+  await page.close();
+});
+
 test("About pages show the original portrait and link the employer in research-to-practice copy", async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   for (const [route, heading, alt] of [

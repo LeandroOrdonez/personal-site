@@ -10,7 +10,7 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 ## Project commands
 
-Use the Node version in `.nvmrc` (24.22.1); the default system Node 18 cannot run this project. `npm run dev` starts development. `npm run build` creates the production build. `npm start -- -p 4400` serves it for QA. With that production server running, `npm test` runs the browser and accessibility regression suite. `npm run lint` checks source and scripts.
+Use the Node version in `.nvmrc` (24.22.1); the default system Node 18 cannot run this project. `npm run dev` starts development. `npm run build` creates the production build. `npm start -- -p 4400` serves it for QA. With that production server running, `npm test` runs the browser and accessibility regression suite. If Playwright reports a missing browser executable, run `npx playwright install chromium` before testing. `npm run lint` checks source and scripts.
 
 Core editorial content is in `src/data/site.ts`. `src/data/archive.json` preserves original English and Spanish pages. `scripts/import-content.mjs` is the repeatable pre-cutover migration tool; it sanitizes markup, localizes images and converts them to static WebP. Do not run it against the new deployment after the old site has been replaced. No production request depends on the original site.
 
