@@ -171,7 +171,7 @@ test("Spanish mirrors the current pages with translated chrome and equivalent la
     assert.equal(await page.locator('link[hreflang="en"]').getAttribute("href"), `https://leandro.ordonez.tech${english === "/" ? "" : english}`);
     assert.equal(await page.locator('meta[property="og:locale"]').getAttribute("content"), "es_CO");
     assert.equal(await page.locator(".footer").getByRole("link", { name: "English", exact: true }).getAttribute("href"), english);
-    const englishLinks = await page.locator('.header a[href^="/"], main a[href^="/"]').evaluateAll((links) => links.map((link) => link.getAttribute("href")).filter((href) => !href.startsWith("/es-co") && !href.startsWith("/archive-assets/")));
+    const englishLinks = await page.locator('.header a[href^="/"], main a[href^="/"]').evaluateAll((links) => links.map((link) => link.getAttribute("href")).filter((href) => !href.startsWith("/es-co") && !href.startsWith("/archive-assets/") && !href.startsWith("/plotlines-launch.")));
     assert.deepEqual(englishLinks, [], spanish);
     await page.goto(base + english);
     assert.equal(await page.locator(".footer").getByRole("link", { name: "Español", exact: true }).getAttribute("href"), spanish);
@@ -225,6 +225,35 @@ test("Spanish archives preserve code samples, image assets and reference links",
     assert.deepEqual(await page.locator(".archive-prose img").evaluateAll((images) => images.map((img) => img.getAttribute("src"))), images, key);
     assert.deepEqual(await page.locator('.archive-prose a[href^="http"]').evaluateAll((links) => links.map((a) => a.getAttribute("href")).sort()), references, key);
   }
+  await page.close();
+});
+
+test("the Plotlines project embeds its launch demo video in both languages only", async () => {
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  for (const [route, caption] of [
+    ["/work/plotlines", "Plotlines in action"],
+    ["/es-co/work/plotlines", "Plotlines en acción"],
+  ]) {
+    assert.equal((await page.goto(base + route)).status(), 200);
+    const video = page.locator(".work-demo video");
+    assert.equal(await video.getAttribute("preload"), "none");
+    assert.equal(await video.getAttribute("poster"), "/plotlines-launch-poster.webp");
+    assert.equal(await video.getAttribute("autoplay"), null);
+    assert.equal(await video.evaluate((el) => el.controls), true);
+    assert.equal(await video.locator("source").getAttribute("src"), "/plotlines-launch.mp4");
+    assert.equal(await video.getAttribute("width"), "1080");
+    assert.equal(await video.getAttribute("height"), "1080");
+    assert.match(await page.locator(".work-demo figcaption").innerText(), new RegExp(caption));
+    assert.equal(
+      await video.evaluate((el) => el.getBoundingClientRect().width <= document.documentElement.clientWidth),
+      true,
+    );
+    const media = await page.goto(base + "/plotlines-launch.mp4");
+    assert.equal(media.status(), 200);
+    assert.equal(media.headers()["content-type"], "video/mp4");
+  }
+  assert.equal((await page.goto(base + "/work/explora")).status(), 200);
+  assert.equal(await page.locator(".work-demo video").count(), 0);
   await page.close();
 });
 

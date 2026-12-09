@@ -27,6 +27,28 @@ export default function Work({ slug, locale = "en" }: { slug: string; locale?: L
           <a className="text-link" href={p.link}>{p.linkLabel}<Arrow diagonal /></a>
         </aside>
         <div className="prose">
+          {p.slug === "plotlines" && (
+            <figure className="work-demo">
+              <video
+                width={1080}
+                height={1080}
+                controls
+                playsInline
+                preload="none"
+                poster="/plotlines-launch-poster.webp"
+                aria-label={es ? "Demostración de Plotlines: de texto a arte geométrico" : "Plotlines demo: text to geometric artwork"}
+                aria-describedby="work-demo-caption"
+              >
+                <source src="/plotlines-launch.mp4" type="video/mp4" />
+                <a href="/plotlines-launch.mp4">
+                  {es ? "Descargar la demostración de Plotlines" : "Download the Plotlines demo"}
+                </a>
+              </video>
+              <figcaption id="work-demo-caption">
+                {es ? "Plotlines en acción. Demostración del producto · 50 segundos · Con audio." : "Plotlines in action. Product demo · 50 seconds · With audio."}
+              </figcaption>
+            </figure>
+          )}
           {p.sections.map((s) => <section key={s.title}><h2>{s.title}</h2><p>{s.text}</p></section>)}
           {"writeup" in p && p.writeup && <p><Link className="text-link" href={localePath(p.writeup.href, locale)}>{p.writeup.label}<Arrow /></Link></p>}
         </div>
