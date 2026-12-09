@@ -27,6 +27,8 @@ export default function Work({ slug, locale = "en" }: { slug: string; locale?: L
           <a className="text-link" href={p.link}>{p.linkLabel}<Arrow diagonal /></a>
         </aside>
         <div className="prose">
+          {p.sections.map((s) => <section key={s.title}><h2>{s.title}</h2><p>{s.text}</p></section>)}
+          {"writeup" in p && p.writeup && <p><Link className="text-link" href={localePath(p.writeup.href, locale)}>{p.writeup.label}<Arrow /></Link></p>}
           {p.slug === "plotlines" && (
             <figure className="work-demo">
               <video
@@ -49,8 +51,6 @@ export default function Work({ slug, locale = "en" }: { slug: string; locale?: L
               </figcaption>
             </figure>
           )}
-          {p.sections.map((s) => <section key={s.title}><h2>{s.title}</h2><p>{s.text}</p></section>)}
-          {"writeup" in p && p.writeup && <p><Link className="text-link" href={localePath(p.writeup.href, locale)}>{p.writeup.label}<Arrow /></Link></p>}
         </div>
       </div>
       <Link className="next-project" href={localePath(`/work/${next.slug}`, locale)}><span>{es ? "Siguiente proyecto" : "Next project"}</span><strong>{next.title}</strong><Arrow /></Link>
