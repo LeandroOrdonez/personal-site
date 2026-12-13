@@ -18,6 +18,34 @@ after(async () => {
   await browser?.close();
 });
 
+test("saved themes and smooth scrolling hydrate without root attribute warnings", async () => {
+  for (const theme of ["light", "midnight"]) {
+    const page = await browser.newPage({ reducedMotion: "no-preference" });
+    const errors = [];
+    page.on("console", (message) => {
+      if (message.type() === "error") errors.push(message.text());
+    });
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.addInitScript((value) => {
+      if (value === "midnight") localStorage.setItem("theme", value);
+      else localStorage.removeItem("theme");
+    }, theme);
+    for (const route of ["/", "/es-co"]) {
+      await page.goto(base + route);
+      await page.waitForFunction(() => document.documentElement.classList.contains("lenis"));
+      const toggle = page.locator(".theme-toggle");
+      assert.equal(await toggle.getAttribute("aria-pressed"), String(theme === "midnight"));
+      assert.equal(await page.locator("html").getAttribute("data-theme"), theme === "midnight" ? "midnight" : null);
+      await toggle.click();
+      assert.equal(await toggle.getAttribute("aria-pressed"), String(theme !== "midnight"));
+      await toggle.click();
+      assert.equal(await toggle.getAttribute("aria-pressed"), String(theme === "midnight"));
+    }
+    assert.deepEqual(errors, [], theme);
+    await page.close();
+  }
+});
+
 for (const route of [
   "/",
   "/about",
@@ -171,7 +199,7 @@ test("Spanish mirrors the current pages with translated chrome and equivalent la
     assert.equal(await page.locator('link[hreflang="en"]').getAttribute("href"), `https://leandro.ordonez.tech${english === "/" ? "" : english}`);
     assert.equal(await page.locator('meta[property="og:locale"]').getAttribute("content"), "es_CO");
     assert.equal(await page.locator(".footer").getByRole("link", { name: "English", exact: true }).getAttribute("href"), english);
-    const englishLinks = await page.locator('.header a[href^="/"], main a[href^="/"]').evaluateAll((links) => links.map((link) => link.getAttribute("href")).filter((href) => !href.startsWith("/es-co") && !href.startsWith("/archive-assets/") && !href.startsWith("/plotlines-launch.")));
+    const englishLinks = await page.locator('.header a[href^="/"], main a[href^="/"]').evaluateAll((links) => links.map((link) => link.getAttribute("href")).filter((href) => !href.startsWith("/es-co") && !href.startsWith("/archive-assets/") && !href.startsWith("/plotlines-launch.") && href !== "/myfinance-launch-desktop.mp4"));
     assert.deepEqual(englishLinks, [], spanish);
     await page.goto(base + english);
     assert.equal(await page.locator(".footer").getByRole("link", { name: "Español", exact: true }).getAttribute("href"), spanish);
@@ -228,27 +256,32 @@ test("Spanish archives preserve code samples, image assets and reference links",
   await page.close();
 });
 
-test("the Plotlines project embeds its launch demo video in both languages only", async () => {
+test("project launch videos render in both languages with responsive dimensions", async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  for (const [route, caption] of [
-    ["/work/plotlines", "Plotlines in action"],
-    ["/es-co/work/plotlines", "Plotlines en acción"],
+  for (const [route, caption, mediaPath, poster, width] of [
+    ["/work/plotlines", "Plotlines in action", "/plotlines-launch.mp4", "/plotlines-launch-poster.webp", "1080"],
+    ["/es-co/work/plotlines", "Plotlines en acción", "/plotlines-launch.mp4", "/plotlines-launch-poster.webp", "1080"],
+    ["/work/myfinance", "From scattered transactions to a clearer picture of your money", "/myfinance-launch-desktop.mp4", "/myfinance-launch-poster.webp", "1920"],
+    ["/es-co/work/myfinance", "De transacciones dispersas a una visión clara de tu dinero", "/myfinance-launch-desktop.mp4", "/myfinance-launch-poster.webp", "1920"],
   ]) {
     assert.equal((await page.goto(base + route)).status(), 200);
     const video = page.locator(".work-demo video");
     assert.equal(await video.getAttribute("preload"), "none");
-    assert.equal(await video.getAttribute("poster"), "/plotlines-launch-poster.webp");
+    assert.equal(await video.getAttribute("poster"), poster);
     assert.equal(await video.getAttribute("autoplay"), null);
     assert.equal(await video.evaluate((el) => el.controls), true);
-    assert.equal(await video.locator("source").getAttribute("src"), "/plotlines-launch.mp4");
-    assert.equal(await video.getAttribute("width"), "1080");
+    assert.equal(await video.locator("source").getAttribute("src"), mediaPath);
+    assert.equal(await video.getAttribute("width"), width);
+    assert.equal(await video.evaluate((el) => getComputedStyle(el).aspectRatio), `${width} / 1080`);
     assert.equal(await video.getAttribute("height"), "1080");
     assert.match(await page.locator(".work-demo figcaption").innerText(), new RegExp(caption));
     assert.equal(
       await video.evaluate((el) => el.getBoundingClientRect().width <= document.documentElement.clientWidth),
       true,
     );
-    const media = await page.goto(base + "/plotlines-launch.mp4");
+    const posterResponse = await page.request.get(base + poster);
+    assert.equal(posterResponse.status(), 200);
+    const media = await page.goto(base + mediaPath);
     assert.equal(media.status(), 200);
     assert.equal(media.headers()["content-type"], "video/mp4");
   }

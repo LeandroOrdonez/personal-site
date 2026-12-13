@@ -43,7 +43,7 @@ export function SiteLayout({ children, locale }: { children: React.ReactNode; lo
     sameAs: site.socials.map((s) => s.href),
   };
   return (
-    <html lang={locale === "es" ? "es-CO" : "en"} className={`${sans.variable} ${mono.variable}`}>
+    <html lang={locale === "es" ? "es-CO" : "en"} className={`${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <body>
         <script
           dangerouslySetInnerHTML={{

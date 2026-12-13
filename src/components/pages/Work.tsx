@@ -13,6 +13,19 @@ export default function Work({ slug, locale = "en" }: { slug: string; locale?: L
   if (index < 0) notFound();
   const p = work[index];
   const next = work[(index + 1) % work.length];
+  const demo = p.slug === "plotlines" ? {
+    src: "/plotlines-launch.mp4",
+    poster: "/plotlines-launch-poster.webp",
+    width: 1080,
+    label: es ? "Demostración de Plotlines: de texto a arte geométrico" : "Plotlines demo: text to geometric artwork",
+    caption: es ? "Plotlines en acción. Demostración del producto · 50 segundos · Con audio." : "Plotlines in action. Product demo · 50 seconds · With audio.",
+  } : p.slug === "myfinance" ? {
+    src: "/myfinance-launch-desktop.mp4",
+    poster: "/myfinance-launch-poster.webp",
+    width: 1920,
+    label: es ? "Demostración de MyFinance" : "MyFinance demo",
+    caption: es ? "De transacciones dispersas a una visión clara de tu dinero. Así funciona MyFinance." : "From scattered transactions to a clearer picture of your money. This is MyFinance.",
+  } : null;
   return (
     <article className="shell">
       <header className="page-intro">
@@ -29,25 +42,26 @@ export default function Work({ slug, locale = "en" }: { slug: string; locale?: L
         <div className="prose">
           {p.sections.map((s) => <section key={s.title}><h2>{s.title}</h2><p>{s.text}</p></section>)}
           {"writeup" in p && p.writeup && <p><Link className="text-link" href={localePath(p.writeup.href, locale)}>{p.writeup.label}<Arrow /></Link></p>}
-          {p.slug === "plotlines" && (
+          {demo && (
             <figure className="work-demo">
               <video
-                width={1080}
+                width={demo.width}
                 height={1080}
+                style={{ aspectRatio: `${demo.width} / 1080` }}
                 controls
                 playsInline
                 preload="none"
-                poster="/plotlines-launch-poster.webp"
-                aria-label={es ? "Demostración de Plotlines: de texto a arte geométrico" : "Plotlines demo: text to geometric artwork"}
+                poster={demo.poster}
+                aria-label={demo.label}
                 aria-describedby="work-demo-caption"
               >
-                <source src="/plotlines-launch.mp4" type="video/mp4" />
-                <a href="/plotlines-launch.mp4">
-                  {es ? "Descargar la demostración de Plotlines" : "Download the Plotlines demo"}
+                <source src={demo.src} type="video/mp4" />
+                <a href={demo.src}>
+                  {es ? `Descargar la demostración de ${p.title}` : `Download the ${p.title} demo`}
                 </a>
               </video>
               <figcaption id="work-demo-caption">
-                {es ? "Plotlines en acción. Demostración del producto · 50 segundos · Con audio." : "Plotlines in action. Product demo · 50 seconds · With audio."}
+                {demo.caption}
               </figcaption>
             </figure>
           )}
