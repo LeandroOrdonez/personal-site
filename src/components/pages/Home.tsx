@@ -41,7 +41,7 @@ export default function Home({ locale = "en" }: { locale?: Locale }) {
             <article className={`project project-${p.artwork}`} key={p.slug}>
               <Link href={path(`/work/${p.slug}`)} className="project-link">
                 <Artwork kind={p.artwork} locale={locale} />
-                <div className="project-title"><h3>{p.title}</h3><Arrow diagonal /></div>
+                <div className="project-title"><h3>{p.title}</h3></div>
                 <p>{p.summary}</p>
                 <div className="project-meta"><span>{p.category}</span><span>{p.year}</span></div>
               </Link>

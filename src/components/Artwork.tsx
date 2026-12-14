@@ -11,7 +11,7 @@ export function Artwork({ kind, locale = "en" }: { kind: string; locale?: Locale
         </div>
         <div className="finance-symbol" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /></div>
         <div className="art-bottom">
-          <strong>MyFinance<span>↗</span></strong>
+          <strong>MyFinance</strong>
           <span>{es ? "La claridad empieza en casa." : "Clarity starts at home."}</span>
         </div>
       </div>
@@ -25,7 +25,7 @@ export function Artwork({ kind, locale = "en" }: { kind: string; locale?: Locale
         </div>
         <div className="plotlines-grid" aria-hidden="true"><span /><span /><span /><span /><span /><span /><span /></div>
         <div className="art-bottom">
-          <strong>Plotlines<span>↗</span></strong>
+          <strong>Plotlines</strong>
           <span>{es ? "Tus palabras, visualizadas para siempre." : "Your words, visualized forever."}</span>
         </div>
       </div>

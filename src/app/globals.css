@@ -78,7 +78,6 @@ h2{font-size:var(--section);line-height:1.07;letter-spacing:-.05em}
 .lattice{position:absolute;width:100%;left:0;top:15%;height:66%;transition:scale .65s var(--ease),rotate .65s var(--ease)}
 .art-bottom{position:relative;z-index:2;display:flex;flex-direction:column;gap:3px}
 .art-bottom strong{font-size:clamp(32px,4.6vw,76px);font-weight:600;letter-spacing:-.065em;line-height:1}
-.art-bottom strong span{font-size:16px;vertical-align:top;display:inline-block;margin:10px 0 0 8px}
 .art-bottom>span{font-size:12px}
 .project-title{display:flex;justify-content:space-between;align-items:center;padding-top:22px}
 .project-title h3{font-size:23px;letter-spacing:-.045em}
@@ -139,7 +138,7 @@ h2{font-size:var(--section);line-height:1.07;letter-spacing:-.05em}
 .nav-link:hover span{translate:0 -2px}
 .nav-link:hover::after,.text-link:hover::after{scale:1}
 .contact-button:hover{background:var(--ink);color:var(--ground)}
-a:hover>.arrow,.project-link:hover .project-title>.arrow,.note-feature:hover .arrow{translate:4px -3px}
+a:hover>.arrow,.note-feature:hover .arrow{translate:4px -3px}
 .scroll-link:hover svg{translate:0 4px}
 .field-toggle:hover{background:var(--curtain)}
 .theme-toggle:hover{rotate:90deg}
