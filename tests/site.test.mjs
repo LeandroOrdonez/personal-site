@@ -222,8 +222,8 @@ test("Spanish navigation, project flow and signature stay in the selected langua
   await page.goto(base + "/es-co");
   await page.keyboard.press("Tab");
   assert.equal(await page.evaluate(() => document.activeElement.textContent), "Saltar al contenido");
-  await page.getByRole("button", { name: "Dispersar", exact: true }).click();
-  assert.equal(await page.getByRole("button", { name: "Ordenar", exact: true }).isVisible(), true);
+  await page.getByRole("button", { name: "Ordenar", exact: true }).click();
+  assert.equal(await page.getByRole("button", { name: "Dispersar", exact: true }).isVisible(), true);
   await page.getByRole("link", { name: "Sobre mí", exact: true }).click();
   await page.waitForURL(base + "/es-co/about");
   assert.equal(await page.getByRole("link", { name: "Sobre mí", exact: true }).getAttribute("aria-current"), "page");
@@ -337,20 +337,20 @@ test("the current role is consistent across biographies and search metadata", as
 test("the signature supports keyboard, changes state and restores its initial form", async () => {
   const page = await browser.newPage({ reducedMotion: "reduce" });
   await page.goto(base);
-  const button = page.getByRole("button", { name: "Disperse" });
+  const button = page.getByRole("button", { name: "Resolve" });
   const initial = await page.locator(".flux-canvas").evaluate((c) => c.toDataURL());
   await button.focus();
   await page.keyboard.press("Enter");
-  assert.equal(await page.getByRole("button", { name: "Resolve" }).isVisible(), true);
-  const dispersed = await page
+  assert.equal(await page.getByRole("button", { name: "Disperse" }).isVisible(), true);
+  const resolved = await page
     .locator(".flux-canvas")
     .evaluate((c) => c.toDataURL());
-  assert.notEqual(dispersed, initial);
+  assert.notEqual(resolved, initial);
   await page.keyboard.press("Enter");
-  assert.equal(await page.getByRole("button", { name: "Disperse" }).isVisible(), true);
+  assert.equal(await button.isVisible(), true);
   assert.notEqual(
     await page.locator(".flux-canvas").evaluate((c) => c.toDataURL()),
-    dispersed,
+    resolved,
   );
   await page.close();
 });
@@ -381,7 +381,7 @@ test("navigation uncovers the page and back navigation remains usable", async ()
   await page.goBack();
   await page.waitForURL(base + "/");
   assert.equal(
-    await page.getByRole("button", { name: "Disperse" }).isVisible(),
+    await page.getByRole("button", { name: "Resolve" }).isVisible(),
     true,
   );
   await page.close();

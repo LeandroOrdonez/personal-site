@@ -11,7 +11,7 @@ export function DataField({ locale = "en" }: { locale?: Locale }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const button = useRef<HTMLButtonElement>(null);
   const api = useRef<{ toggle: (on?: boolean) => void } | null>(null);
-  const [structured, setStructured] = useState(true);
+  const [structured, setStructured] = useState(false);
 
   useEffect(() => {
     const cv = canvas.current;
@@ -44,7 +44,7 @@ export function DataField({ locale = "en" }: { locale?: Locale }) {
     let ph: Float32Array, vx: Float32Array, vy: Float32Array, sw: Float32Array;
     let nsr: Float32Array;
     let cls: Uint8Array;
-    let goal = 1, clk = 0, T = 0, G = 0, calm = 0, restT = -1;
+    let goal = 0, clk = 0, T = 0, G = 0, calm = 0, restT = -1;
     let running = true, FX = 0, FY = 0;
 
     function theme() {
@@ -363,8 +363,8 @@ export function DataField({ locale = "en" }: { locale?: Locale }) {
         role="img"
         aria-label={
           es
-            ? "Partículas en reposo sobre una retícula hexagonal. Un botón las libera en una corriente a la deriva."
-            : "Particles resting on a hexagonal lattice. A button releases them into a drifting stream."
+            ? structured ? "Partículas sobre una retícula hexagonal." : "Partículas dispersas en una corriente."
+            : structured ? "Particles arranged on a hexagonal lattice." : "Particles dispersed in a stream."
         }
       />
       <div className="field-bottom">
