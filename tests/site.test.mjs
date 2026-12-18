@@ -18,6 +18,31 @@ after(async () => {
   await browser?.close();
 });
 
+test("legacy taxonomy listings redirect permanently to the localized scrapbook", async () => {
+  for (const prefix of ["", "/es-co"]) {
+    for (const path of ["/tags", "/tags/kafka", "/categories", "/categories/data-management"]) {
+      const response = await fetch(base + prefix + path, { redirect: "manual" });
+      assert.equal(response.status, 308, prefix + path);
+      assert.equal(new URL(response.headers.get("location"), base).pathname, prefix + "/ideas");
+      assert.equal((await fetch(base + prefix + path)).status, 200);
+    }
+    assert.equal((await fetch(base + prefix + "/tags/not-a-real-tag")).status, 404);
+  }
+});
+
+test("the original analytics property initializes once in both root layouts", async () => {
+  const context = await browser.newContext();
+  await context.route(/https:\/\/.*(googletagmanager\.com|google-analytics\.com)\//, (route) => route.fulfill({ body: "", contentType: "application/javascript" }));
+  const page = await context.newPage();
+  for (const path of ["/", "/es-co"]) {
+    await page.goto(base + path);
+    await page.waitForFunction(() => window.dataLayer?.some((entry) => entry[0] === "config"));
+    assert.deepEqual(await page.evaluate(() => window.dataLayer.filter((entry) => entry[0] === "config").map((entry) => entry[1])), ["G-7HZJ3L2M6V"]);
+    assert.equal(await page.locator('script[src="https://www.googletagmanager.com/gtag/js?id=G-7HZJ3L2M6V"]').count(), 1);
+  }
+  await context.close();
+});
+
 test("saved themes and smooth scrolling hydrate without root attribute warnings", async () => {
   for (const theme of ["light", "midnight"]) {
     const page = await browser.newPage({ reducedMotion: "no-preference" });

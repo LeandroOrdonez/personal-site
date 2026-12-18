@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Manrope, IBM_Plex_Mono } from "next/font/google";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -66,6 +67,13 @@ export function SiteLayout({ children, locale }: { children: React.ReactNode; lo
           }}
         />
         <Motion />
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-7HZJ3L2M6V" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-7HZJ3L2M6V');`}
+        </Script>
       </body>
     </html>
   );
